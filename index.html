@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090d16">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<title>Gym Focus V2</title>
+
+<style>
+:root{
+  --bg:#090d16;
+  --card:#141b29;
+  --card2:#1b2535;
+  --line:#29364d;
+  --text:#f5f7fb;
+  --muted:#94a3b8;
+  --blue:#4da3ff;
+  --green:#32d583;
+  --red:#ff647c;
+  --yellow:#ffc857;
+}
+
+*{
+  box-sizing:border-box;
+  -webkit-tap-highlight-color:transparent;
+}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",
+  "Noto Sans TC",sans-serif;
+}
+
+button,input,select{
+  font:inherit;
+}
+
+button{
+  border:0;
+  border-radius:14px;
+  padding:12px 15px;
+  background:var(--card2);
+  color:white;
+  font-weight:700;
+  cursor:pointer;
+}
+
+button:active{
+  transform:scale(.97);
+}
+
+.primary{
+  background:var(--blue);
+  color:#07111d;
+}
+
+.success{
+  background:var(--green);
+  color:#062014;
+}
+
+.danger{
+  background:#45202a;
+  color:#ffb6c2;
+}
+
+.app{
+  width:100%;
+  max-width:700px;
+  margin:auto;
+  padding:
+    calc(env(safe-area-inset-top) + 12px)
+    15px
+    calc(env(safe-area-inset-bottom) + 30px);
+}
+
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:15px;
+}
+
+.logo{
+  font-size:24px;
+  font-weight:900;
+}
+
+.date{
+  color:var(--muted);
+  font-size:13px;
+}
+
+.tabs{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:7px;
+  margin-bottom:15px;
+}
+
+.tab{
+  padding:10px 5px;
+  font-size:13px;
+}
+
+.tab.active{
+  background:var(--blue);
+  color:#06111d;
+}
+
+.page{
+  display:none;
+}
+
+.page.active{
+  display:block;
+}
+
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:16px;
+  margin-bottom:14px;
+}
+
+.cardTitle{
+  font-size:18px;
+  font-weight:800;
+  margin-bottom:12px;
+}
+
+.row{
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+
+.between{
+  justify-content:space-between;
+}
+
+.grid2{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+
+label{
+  display:block;
+  color:var(--muted);
+  font-size:12px;
+  margin-bottom:6px;
+}
+
+input,select{
+  width:100%;
+  background:#0d1421;
+  color:white;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:11px;
+  outline:none;
+}
+
+input:focus,select:focus{
+  border-color:var(--blue);
+}
+
+.templateGrid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+}
+
+.template{
+  padding:14px 5px;
+  text-align:center;
+}
+
+.template.active{
+  background:var(--blue);
+  color:#07111d;
+}
+
+.exercise{
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:13px;
+  margin-bottom:10px;
+}
+
+.exerciseTitle{
+  font-weight:800;
+  font-size:17px;
+}
+
+.previous{
+  font-size:12px;
+  color:var(--muted);
+  margin-top:5px;
+}
+
+.set{
+  display:grid;
+  grid-template-columns:45px 1fr 1fr 44px;
+  gap:7px;
+  align-items:end;
+  margin-top:9px;
+}
+
+.setNumber{
+  color:var(--muted);
+  font-size:13px;
+  padding-bottom:11px;
+  text-align:center;
+}
+
+.smallBtn{
+  padding:10px 5px;
+}
+
+.done{
+  background:#103d2b;
+  border-color:#1c8057;
+}
+
+.done input{
+  opacity:.75;
+}
+
+.total{
+  color:var(--muted);
+  font-size:13px;
+  margin-top:8px;
+}
+
+.timerCard{
+  position:sticky;
+  bottom:10px;
+  z-index:5;
+}
+
+.timer{
+  font-size:65px;
+  line-height:1;
+  text-align:center;
+  font-weight:900;
+  letter-spacing:2px;
+  margin:12px 0;
+}
+
+.timerStatus{
+  text-align:center;
+  color:var(--muted);
+}
+
+.timerButtons{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:7px;
+}
+
+.notice{
+  display:none;
+  background:#40320c;
+  border:1px solid #80631c;
+  color:#ffe9a6;
+  padding:12px;
+  border-radius:13px;
+  margin-top:10px;
+  text-align:center;
+}
+
+.notice.show{
+  display:block;
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+}
+
+.stat{
+  background:#0d1421;
+  padding:14px 5px;
+  text-align:center;
+  border-radius:14px;
+}
+
+.statValue{
+  font-size:22px;
+  font-weight:900;
+}
+
+.statLabel{
+  color:var(--muted);
+  font-size:11px;
+  margin-top:4px;
+}
+
+.historyItem{
+  border-bottom:1px solid var(--line);
+  padding:14px 0;
+}
+
+.historyItem:last-child{
+  border-bottom:0;
+}
+
+.historyDate{
+  color:var(--muted);
+  font-size:12px;
+}
+
+.historyExercise{
+  margin-top:8px;
+  font-size:13px;
+}
+
+.pr{
+  color:var(--yellow);
+  font-weight:800;
+}
+
+.empty{
+  text-align:center;
+  padding:35px 10px;
+  color:var(--muted);
+}
+
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.75);
+  z-index:20;
+  display:none;
+  align-items:flex-end;
+  justify-content:center;
+}
+
+.modal.show{
+  display:flex;
+}
+
+.modalBox{
+  width:100%;
+  max-width:700px;
+  background:var(--card);
+  border-radius:25px 25px 0 0;
+  padding:20px;
+  max-height:85vh;
+  overflow:auto;
+}
+
+.exerciseChoices{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin-top:12px;
+}
+
+.choice{
+  text-align:left;
+}
+
+.toast{
+  position:fixed;
+  left:50%;
+  bottom:25px;
+  transform:translateX(-50%);
+  background:#f5f7fb;
+  color:#0a0e16;
+  padding:12px 18px;
+  border-radius:30px;
+  z-index:50;
+  display:none;
+  font-weight:800;
+}
+
+.toast.show{
+  display:block;
+}
+
+@media(max-width:400px){
+  .templateGrid{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .set{
+    grid-template-columns:32px 1fr 1fr 40px;
+  }
+
+  .timer{
+    font-size:55px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header>
+  <div class="logo">🏋️ Gym Focus</div>
+  <div class="date" id="today"></div>
+</header>
+
+<div class="tabs">
+  <button class="tab active" data-page="workout">訓練</button>
+  <button class="tab" data-page="history">紀錄</button>
+  <button class="tab" data-page="stats">統計</button>
+  <button class="tab" data-page="settings">設定</button>
+</div>
+
+
+<!-- ================= TRAINING ================= -->
+
+<section id="workout" class="page active">
+
+<div class="card">
+
+<div class="cardTitle">今天練什麼？</div>
+
+<div class="templateGrid">
+
+<button class="template active" data-template="胸">💪<br>胸</button>
+<button class="template" data-template="背">🪽<br>背</button>
+<button class="template" data-template="腿">🦵<br>腿</button>
+<button class="template" data-template="肩">🏋️<br>肩</button>
+<button class="template" data-template="手臂">💪<br>手臂</button>
+<button class="template" data-template="自訂">＋<br>自訂</button>
+
+</div>
+
+</div>
+
+
+<div class="card">
+
+<div class="cardTitle">訓練名稱</div>
+
+<input id="sessionName" value="胸部訓練">
+
+<br><br>
+
+<div class="grid2">
+
+<div>
+<label>預設休息</label>
+<select id="restSelect">
+<option value="30">30 秒</option>
+<option value="60">60 秒</option>
+<option value="90" selected>90 秒</option>
+<option value="120">120 秒</option>
+<option value="180">180 秒</option>
+</select>
+</div>
+
+<div>
+<label>目前總組數</label>
+<div style="padding:11px 0;font-weight:800" id="setCount">0 組</div>
+</div>
+
+</div>
+
+</div>
+
+
+<div class="card">
+
+<div class="row between">
+
+<div class="cardTitle" style="margin:0">訓練動作</div>
+
+<button class="primary" id="addExercise">
+＋ 動作
+</button>
+
+</div>
+
+</div>
+
+<div id="exerciseList"></div>
+
+
+<!-- TIMER -->
+
+<div class="card timerCard">
+
+<div class="timerStatus" id="timerStatus">
+完成一組後開始休息
+</div>
+
+<div class="timer" id="timer">
+01:30
+</div>
+
+<div class="timerButtons">
+
+<button id="minus30">−30</button>
+
+<button class="primary" id="startTimer">
+開始
+</button>
+
+<button id="plus30">＋30</button>
+
+</div>
+
+<br>
+
+<button style="width:100%" id="stopTimer">
+結束計時
+</button>
+
+<div class="notice" id="focusNotice"></div>
+
+</div>
+
+
+<div class="row">
+
+<button class="success" id="saveWorkout" style="flex:1">
+💾 儲存今天訓練
+</button>
+
+<button class="danger" id="clearWorkout">
+清除
+</button>
+
+</div>
+
+</section>
+
+
+<!-- ================= HISTORY ================= -->
+
+<section id="history" class="page">
+
+<div class="card">
+
+<div class="cardTitle">📅 訓練紀錄</div>
+
+<div id="historyList"></div>
+
+</div>
+
+</section>
+
+
+<!-- ================= STATS ================= -->
+
+<section id="stats" class="page">
+
+<div class="card">
+
+<div class="cardTitle">📊 我的訓練</div>
+
+<div class="stats">
+
+<div class="stat">
+<div class="statValue" id="statWorkouts">0</div>
+<div class="statLabel">訓練次數</div>
+</div>
+
+<div class="stat">
+<div class="statValue" id="statSets">0</div>
+<div class="statLabel">總組數</div>
+</div>
+
+<div class="stat">
+<div class="statValue" id="statVolume">0</div>
+<div class="statLabel">總訓練量 kg</div>
+</div>
+
+</div>
+
+</div>
+
+
+<div class="card">
+
+<div class="cardTitle">🏆 個人 PR</div>
+
+<div id="prList"></div>
+
+</div>
+
+</section>
+
+
+<!-- ================= SETTINGS ================= -->
+
+<section id="settings" class="page">
+
+<div class="card">
+
+<div class="cardTitle">
+📱 防滑手機提醒
+</div>
+
+<p style="color:var(--muted);font-size:13px;line-height:1.7">
+
+當你正在組間休息時，如果離開 Gym Focus 去滑手機，
+回到 App 後會判斷離開時間。
+
+</p>
+
+<label>
+離開 App 超過幾秒提醒？
+</label>
+
+<input
+id="focusLimit"
+type="number"
+min="10"
+max="600"
+value="45">
+
+<br><br>
+
+<button class="primary" id="notificationBtn">
+🔔 開啟通知
+</button>
+
+</div>
+
+
+<div class="card">
+
+<div class="cardTitle">
+⚙️ 資料
+</div>
+
+<button class="danger" id="deleteData" style="width:100%">
+刪除全部訓練紀錄
+</button>
+
+</div>
+
+</section>
+
+</div>
+
+
+<!-- ADD EXERCISE MODAL -->
+
+<div class="modal" id="exerciseModal">
+
+<div class="modalBox">
+
+<div class="row between">
+
+<div class="cardTitle" style="margin:0">
+選擇動作
+</div>
+
+<button id="closeModal">關閉</button>
+
+</div>
+
+<div class="exerciseChoices" id="exerciseChoices"></div>
+
+</div>
+
+</div>
+
+
+<div class="toast" id="toast"></div>
+
+
+<script>
+
+const STORAGE_KEY="gym_focus_v2";
+
+const EXERCISES={
+
+胸:[
+"平板槓鈴臥推",
+"上斜槓鈴臥推",
+"下斜槓鈴臥推",
+"上斜啞鈴臥推",
+"啞鈴臥推",
+"飛鳥",
+"蝴蝶機夾胸",
+"雙槓胸推",
+"機械胸推"
+],
+
+背:[
+"高位下拉",
+"寬握下拉",
+"窄握下拉",
+"坐姿划船",
+"單臂啞鈴划船",
+"槓鈴划船",
+"T-Bar划船",
+"引體向上",
+"直臂下拉"
+],
+
+腿:[
+"槓鈴深蹲",
+"腿推",
+"哈克深蹲",
+"腿伸展",
+"腿彎舉",
+"羅馬尼亞硬舉",
+"硬舉",
+"保加利亞分腿蹲",
+"小腿提踵"
+],
+
+肩:[
+"槓鈴肩推",
+"啞鈴肩推",
+"機械肩推",
+"側平舉",
+"前平舉",
+"反向飛鳥",
+"面拉"
+],
+
+手臂:[
+"二頭彎舉",
+"啞鈴彎舉",
+"槌式彎舉",
+"牧師椅彎舉",
+"三頭下壓",
+"繩索三頭下壓",
+"法式臥推",
+"啞鈴過頭三頭伸展"
+],
+
+自訂:[
+"其他"
+]
+
+};
+
+
+let data=
+JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");
+
+
+let session={
+name:"胸部訓練",
+template:"胸",
+exercises:[]
+};
+
+
+let timer=null;
+let remaining=90;
+let leftAt=null;
+
+
+const $=id=>document.getElementById(id);
+
+
+function saveData(){
+
+localStorage.setItem(
+STORAGE_KEY,
+JSON.stringify(data)
+);
+
+}
+
+
+function toast(text){
+
+$("toast").textContent=text;
+
+$("toast").classList.add("show");
+
+setTimeout(()=>{
+$("toast").classList.remove("show");
+},2200);
+
+}
+
+
+function formatTime(sec){
+
+sec=Math.max(0,Math.round(sec));
+
+return String(Math.floor(sec/60)).padStart(2,"0")
++
+":"
++
+String(sec%60).padStart(2,"0");
+
+}
+
+
+function todayText(){
+
+const d=new Date();
+
+return d.toLocaleDateString(
+"zh-TW",
+{
+month:"numeric",
+day:"numeric",
+weekday:"short"
+}
+);
+
+}
+
+
+$("today").textContent=todayText();
+
+
+/* ================= TEMPLATE ================= */
+
+document.querySelectorAll(".template").forEach(btn=>{
+
+btn.onclick=()=>{
+
+document.querySelectorAll(".template")
+.forEach(x=>x.classList.remove("active"));
+
+btn.classList.add("active");
+
+const type=btn.dataset.template;
+
+session.template=type;
+
+session.name=
+type==="胸"?"胸部訓練":
+type==="背"?"背部訓練":
+type==="腿"?"腿部訓練":
+type==="肩"?"肩部訓練":
+type==="手臂"?"手臂訓練":
+"自訂訓練";
+
+$("sessionName").value=session.name;
+
+};
+
+});
+
+
+/* ================= LAST RECORD ================= */
+
+function getLast(name){
+
+for(let i=data.length-1;i>=0;i--){
+
+const workout=data[i];
+
+for(const ex of workout.exercises||[]){
+
+if(ex.name===name && ex.sets?.length){
+
+const s=ex.sets[ex.sets.length-1];
+
+return `${s.kg}kg × ${s.reps}`;
+
+}
+
+}
+
+}
+
+return "尚無紀錄";
+
+}
+
+
+/* ================= ADD EXERCISE ================= */
+
+function openExerciseModal(){
+
+const list=
+EXERCISES[session.template]||EXERCISES.自訂;
+
+$("exerciseChoices").innerHTML="";
+
+list.forEach(name=>{
+
+const btn=document.createElement("button");
+
+btn.className="choice";
+
+btn.textContent=name;
+
+btn.onclick=()=>{
+
+session.exercises.push({
+
+name:name,
+
+last:getLast(name),
+
+sets:[
+
+{
+kg:0,
+reps:0,
+done:false
+}
+
+]
+
+});
+
+$("exerciseModal").classList.remove("show");
+
+render();
+
+};
+
+$("exerciseChoices").appendChild(btn);
+
+});
+
+$("exerciseModal").classList.add("show");
+
+}
+
+
+$("addExercise").onclick=openExerciseModal;
+
+$("closeModal").onclick=()=>
+$("exerciseModal").classList.remove("show");
+
+
+/* ================= RENDER ================= */
+
+function render(){
+
+$("exerciseList").innerHTML="";
+
+let totalSets=0;
+
+session.exercises.forEach((ex,ei)=>{
+
+const card=document.createElement("div");
+
+card.className="card exercise";
+
+card.innerHTML=`
+
+<div class="row between">
+
+<div>
+
+<div class="exerciseTitle">
+${ex.name}
+</div>
+
+<div class="previous">
+上次：${ex.last}
+</div>
+
+</div>
+
+<button
+class="danger smallBtn"
+data-delete="${ei}">
+刪除
+</button>
+
+</div>
+
+<div id="sets-${ei}"></div>
+
+<button
+style="width:100%;margin-top:10px"
+data-addset="${ei}">
+＋ 增加一組
+</button>
+
+<div class="total" id="volume-${ei}">
+訓練量：0 kg
+</div>
+
+`;
+
+$("exerciseList").appendChild(card);
+
+const box=$(`sets-${ei}`);
+
+ex.sets.forEach((set,si)=>{
+
+totalSets++;
+
+const row=document.createElement("div");
+
+row.className="set";
+
+if(set.done)
+row.classList.add("done");
+
+row.innerHTML=`
+
+<div class="setNumber">
+第 ${si+1} 組
+</div>
+
+<div>
+
+<label>公斤</label>
+
+<input
+type="number"
+step="0.5"
+min="0"
+value="${set.kg}"
+data-kg="${ei},${si}">
+
+</div>
+
+<div>
+
+<label>次數</label>
+
+<input
+type="number"
+min="0"
+value="${set.reps}"
+data-reps="${ei},${si}">
+
+</div>
+
+<button
+class="${set.done?"success":"primary"} smallBtn"
+data-done="${ei},${si}">
+${set.done?"✓":"完成"}
+</button>
+
+`;
+
+box.appendChild(row);
+
+});
+
+});
+
+$("setCount").textContent=totalSets+" 組";
+
+}
+
+
+/* ================= EXERCISE EVENTS ================= */
+
+$("exerciseList").addEventListener("click",e=>{
+
+const del=e.target.dataset.delete;
+
+const add=e.target.dataset.addset;
+
+const done=e.target.dataset.done;
+
+
+if(del!==undefined){
+
+session.exercises.splice(Number(del),1);
+
+render();
+
+}
+
+
+if(add!==undefined){
+
+session.exercises[Number(add)]
+.sets.push({
+kg:0,
+reps:0,
+done:false
+});
+
+render();
+
+}
+
+
+if(done){
+
+const [ei,si]=done.split(",").map(Number);
+
+const set=session.exercises[ei].sets[si];
+
+set.done=!set.done;
+
+if(set.done){
+
+startTimer();
+
+toast("完成一組！開始休息");
+
+}
+
+render();
+
+}
+
+});
+
+
+$("exerciseList").addEventListener("input",e=>{
+
+if(e.target.dataset.kg){
+
+const [ei,si]=
+e.target.dataset.kg.split(",").map(Number);
+
+session.exercises[ei]
+.sets[si]
+.kg=Number(e.target.value);
+
+}
+
+if(e.target.dataset.reps){
+
+const [ei,si]=
+e.target.dataset.reps.split(",").map(Number);
+
+session.exercises[ei]
+.sets[si]
+.reps=Number(e.target.value);
+
+}
+
+});
+
+
+/* ================= TIMER ================= */
+
+function updateTimer(){
+
+$("timer").textContent=
+formatTime(remaining);
+
+}
+
+
+function startTimer(){
+
+if(timer)
+clearInterval(timer);
+
+remaining=
+Number($("restSelect").value)||90;
+
+$("timerStatus").textContent=
+"休息中，別滑太久 📱";
+
+updateTimer();
+
+timer=setInterval(()=>{
+
+remaining--;
+
+updateTimer();
+
+if(remaining<=0){
+
+clearInterval(timer);
+
+timer=null;
+
+$("timerStatus").textContent=
+"⏰ 休息結束！準備下一組";
+
+navigator.vibrate?.(
+[300,150,300]
+);
+
+notify(
+"休息結束，準備下一組！"
+);
+
+}
+
+},1000);
+
+}
+
+
+function stopTimer(){
+
+if(timer){
+
+clearInterval(timer);
+
+timer=null;
+
+}
+
+$("timerStatus").textContent=
+"完成一組後開始休息";
+
+}
+
+
+$("startTimer").onclick=startTimer;
+
+$("stopTimer").onclick=stopTimer;
+
+
+$("minus30").onclick=()=>{
+
+remaining=Math.max(
+0,
+remaining-30
+);
+
+updateTimer();
+
+};
+
+
+$("plus30").onclick=()=>{
+
+remaining+=30;
+
+updateTimer();
+
+};
+
+
+/* ================= SAVE ================= */
+
+$("saveWorkout").onclick=()=>{
+
+session.name=
+$("sessionName").value.trim()
+||
+"今日訓練";
+
+
+const valid=
+session.exercises.filter(
+e=>e.sets.length
+);
+
+
+if(!valid.length){
+
+toast("請先加入訓練動作");
+
+return;
+
+}
+
+
+const workout={
+
+id:Date.now(),
+
+date:new Date().toISOString(),
+
+name:session.name,
+
+template:session.template,
+
+exercises:JSON.parse(
+JSON.stringify(valid)
+)
+
+};
+
+
+data.push(workout);
+
+saveData();
+
+toast("💾 今日訓練已儲存");
+
+renderHistory();
+
+renderStats();
+
+};
+
+
+/* ================= CLEAR ================= */
+
+$("clearWorkout").onclick=()=>{
+
+if(
+confirm("確定清除目前訓練嗎？")
+){
+
+session={
+name:"胸部訓練",
+template:"胸",
+exercises:[]
+};
+
+$("sessionName").value=
+session.name;
+
+render();
+
+toast("已清除");
+
+}
+
+};
+
+
+/* ================= HISTORY ================= */
+
+function renderHistory(){
+
+const list=$("historyList");
+
+list.innerHTML="";
+
+if(!data.length){
+
+list.innerHTML=
+`<div class="empty">
+還沒有訓練紀錄<br>
+開始你的第一場訓練吧！
+</div>`;
+
+return;
+
+}
+
+
+[...data]
+.reverse()
+.forEach(workout=>{
+
+const div=
+document.createElement("div");
+
+div.className="historyItem";
+
+const date=
+new Date(workout.date)
+.toLocaleString("zh-TW");
+
+
+div.innerHTML=`
+
+<div class="row between">
+
+<strong>
+${workout.name}
+</strong>
+
+<span class="historyDate">
+${date}
+</span>
+
+</div>
+
+`;
+
+
+workout.exercises.forEach(ex=>{
+
+const sets=
+ex.sets
+.map(s=>
+`${s.kg}kg × ${s.reps}`
+)
+.join("　");
+
+
+div.innerHTML+=`
+
+<div class="historyExercise">
+
+<b>${ex.name}</b>
+
+<br>
+
+<span style="color:var(--muted)">
+${sets}
+</span>
+
+</div>
+
+`;
+
+});
+
+
+list.appendChild(div);
+
+});
+
+}
+
+
+/* ================= STATS ================= */
+
+function renderStats(){
+
+let sets=0;
+
+let volume=0;
+
+let prs={};
+
+
+data.forEach(workout=>{
+
+workout.exercises?.forEach(ex=>{
+
+ex.sets?.forEach(s=>{
+
+sets++;
+
+volume+=
+Number(s.kg||0)*
+Number(s.reps||0);
+
+
+if(
+!prs[ex.name]||
+Number(s.kg)>prs[ex.name]
+){
+
+prs[ex.name]=
+Number(s.kg||0);
+
+}
+
+});
+
+});
+
+});
+
+
+$("statWorkouts")
+.textContent=data.length;
+
+$("statSets")
+.textContent=sets;
+
+$("statVolume")
+.textContent=Math.round(volume);
+
+
+$("prList").innerHTML="";
+
+
+const names=
+Object.keys(prs);
+
+
+if(!names.length){
+
+$("prList").innerHTML=
+`<div class="empty">
+完成第一次訓練後<br>
+這裡會出現你的 PR
+</div>`;
+
+return;
+
+}
+
+
+names
+.sort((a,b)=>prs[b]-prs[a])
+.forEach(name=>{
+
+const div=
+document.createElement("div");
+
+div.className="historyItem";
+
+div.innerHTML=`
+
+<div class="row between">
+
+<strong>${name}</strong>
+
+<span class="pr">
+🏆 ${prs[name]} kg
+</span>
+
+</div>
+
+`;
+
+$("prList").appendChild(div);
+
+});
+
+}
+
+
+/* ================= NAV ================= */
+
+document.querySelectorAll(".tab")
+.forEach(tab=>{
+
+tab.onclick=()=>{
+
+document
+.querySelectorAll(".tab")
+.forEach(x=>
+x.classList.remove("active")
+);
+
+tab.classList.add("active");
+
+
+document
+.querySelectorAll(".page")
+.forEach(x=>
+x.classList.remove("active")
+);
+
+$(tab.dataset.page)
+.classList.add("active");
+
+
+if(tab.dataset.page==="history")
+renderHistory();
+
+if(tab.dataset.page==="stats")
+renderStats();
+
+};
+
+});
+
+
+/* ================= NOTIFICATION ================= */
+
+function notify(text){
+
+if(
+"Notification"in window &&
+Notification.permission==="granted"
+){
+
+new Notification(
+"Gym Focus",
+{
+body:text
+}
+);
+
+}
+
+}
+
+
+$("notificationBtn").onclick=async()=>{
+
+if(!("Notification"in window)){
+
+alert(
+"目前瀏覽器不支援通知"
+);
+
+return;
+
+}
+
+const result=
+await Notification.requestPermission();
+
+if(result==="granted"){
+
+toast("🔔 通知已開啟");
+
+}else{
+
+toast("通知沒有開啟");
+
+}
+
+};
+
+
+/* ================= PHONE DISTRACTION ================= */
+
+$("focusLimit").value=
+localStorage.getItem(
+"gym_focus_limit"
+)||45;
+
+
+$("focusLimit").oninput=e=>{
+
+localStorage.setItem(
+"gym_focus_limit",
+e.target.value
+);
+
+};
+
+
+document.addEventListener(
+"visibilitychange",
+()=>{
+
+if(document.hidden){
+
+leftAt=Date.now();
+
+return;
+
+}
+
+
+if(leftAt){
+
+const seconds=
+Math.round(
+(Date.now()-leftAt)/1000
+);
+
+leftAt=null;
+
+
+const limit=
+Number(
+localStorage.getItem(
+"gym_focus_limit"
+)||45
+);
+
+
+if(seconds>=limit){
+
+const message=
+`📱 你離開 App ${seconds} 秒了，休息差不多了！`;
+
+
+$("focusNotice").textContent=
+message;
+
+$("focusNotice")
+.classList.add("show");
+
+
+notify(
+`你滑手機 ${seconds} 秒了，準備下一組吧！`
+);
+
+
+setTimeout(()=>{
+
+$("focusNotice")
+.classList.remove("show");
+
+},7000);
+
+}
+
+}
+
+});
+
+
+/* ================= DELETE DATA ================= */
+
+$("deleteData").onclick=()=>{
+
+if(
+confirm(
+"⚠️ 確定要刪除全部訓練紀錄嗎？此操作無法復原。"
+)
+){
+
+data=[];
+
+saveData();
+
+renderHistory();
+
+renderStats();
+
+toast("已刪除全部資料");
+
+}
+
+};
+
+
+/* ================= INIT ================= */
+
+render();
+
+renderHistory();
+
+renderStats();
+
+remaining=
+Number($("restSelect").value);
+
+updateTimer();
+
+</script>
+
+</body>
+</html>
