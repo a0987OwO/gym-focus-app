@@ -1,15 +1,31 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#090d16">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
-<title>Gym Focus V2</title>
+<meta charset="UTF-8">
+
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1, viewport-fit=cover"
+>
+
+<meta name="theme-color" content="#090d16">
+
+<meta
+  name="apple-mobile-web-app-capable"
+  content="yes"
+>
+
+<meta
+  name="apple-mobile-web-app-status-bar-style"
+  content="black-translucent"
+>
+
+<title>Gym Focus V3</title>
+
 
 <style>
+
 :root{
   --bg:#090d16;
   --card:#141b29;
@@ -32,11 +48,17 @@ body{
   margin:0;
   background:var(--bg);
   color:var(--text);
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",
-  "Noto Sans TC",sans-serif;
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    "Noto Sans TC",
+    sans-serif;
 }
 
-button,input,select{
+button,
+input,
+select{
   font:inherit;
 }
 
@@ -73,6 +95,7 @@ button:active{
   width:100%;
   max-width:700px;
   margin:auto;
+
   padding:
     calc(env(safe-area-inset-top) + 12px)
     15px
@@ -158,7 +181,8 @@ label{
   margin-bottom:6px;
 }
 
-input,select{
+input,
+select{
   width:100%;
   background:#0d1421;
   color:white;
@@ -168,7 +192,8 @@ input,select{
   outline:none;
 }
 
-input:focus,select:focus{
+input:focus,
+select:focus{
   border-color:var(--blue);
 }
 
@@ -281,6 +306,98 @@ input:focus,select:focus{
   display:block;
 }
 
+.focusPanel{
+  background:#0d1421;
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:14px;
+  margin-top:12px;
+}
+
+.focusStatus{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:800;
+}
+
+.focusDot{
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  background:#64748b;
+  flex:none;
+}
+
+.focusDot.green{
+  background:var(--green);
+  box-shadow:0 0 12px rgba(50,213,131,.7);
+}
+
+.focusDot.yellow{
+  background:var(--yellow);
+  box-shadow:0 0 12px rgba(255,200,87,.7);
+}
+
+.focusDot.red{
+  background:var(--red);
+  box-shadow:0 0 12px rgba(255,100,124,.7);
+}
+
+.focusTime{
+  font-size:30px;
+  font-weight:900;
+  text-align:center;
+  margin:10px 0 4px;
+}
+
+.focusSub{
+  color:var(--muted);
+  font-size:12px;
+  text-align:center;
+}
+
+.cameraBox{
+  position:relative;
+  width:100%;
+  aspect-ratio:16/10;
+  overflow:hidden;
+  border-radius:18px;
+  background:#05080e;
+  margin-top:12px;
+  border:1px solid var(--line);
+}
+
+#cameraVideo{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transform:scaleX(-1);
+  display:block;
+}
+
+.cameraOverlay{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  display:flex;
+  justify-content:center;
+  align-items:flex-end;
+  padding:12px;
+}
+
+.cameraMessage{
+  background:rgba(0,0,0,.7);
+  padding:8px 13px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:700;
+}
+
+.cameraHidden{
+  display:none;
+}
+
 .stats{
   display:grid;
   grid-template-columns:repeat(3,1fr);
@@ -382,13 +499,26 @@ input:focus,select:focus{
   z-index:50;
   display:none;
   font-weight:800;
+  max-width:90%;
+  text-align:center;
 }
 
 .toast.show{
   display:block;
 }
 
+.warningCard{
+  background:#321923;
+  border-color:#703144;
+}
+
+.successCard{
+  background:#0d2b20;
+  border-color:#1c8057;
+}
+
 @media(max-width:400px){
+
   .templateGrid{
     grid-template-columns:repeat(2,1fr);
   }
@@ -400,286 +530,694 @@ input:focus,select:focus{
   .timer{
     font-size:55px;
   }
+
 }
+
 </style>
 </head>
 
+
 <body>
+
 
 <div class="app">
 
+
 <header>
-  <div class="logo">🏋️ Gym Focus</div>
+
+  <div class="logo">
+    🏋️ Gym Focus
+  </div>
+
   <div class="date" id="today"></div>
+
 </header>
 
+
 <div class="tabs">
-  <button class="tab active" data-page="workout">訓練</button>
-  <button class="tab" data-page="history">紀錄</button>
-  <button class="tab" data-page="stats">統計</button>
-  <button class="tab" data-page="settings">設定</button>
+
+  <button
+    class="tab active"
+    data-page="workout">
+    訓練
+  </button>
+
+  <button
+    class="tab"
+    data-page="history">
+    紀錄
+  </button>
+
+  <button
+    class="tab"
+    data-page="stats">
+    統計
+  </button>
+
+  <button
+    class="tab"
+    data-page="settings">
+    設定
+  </button>
+
 </div>
+
 
 
 <!-- ================= TRAINING ================= -->
 
-<section id="workout" class="page active">
 
-<div class="card">
-
-<div class="cardTitle">今天練什麼？</div>
-
-<div class="templateGrid">
-
-<button class="template active" data-template="胸">💪<br>胸</button>
-<button class="template" data-template="背">🪽<br>背</button>
-<button class="template" data-template="腿">🦵<br>腿</button>
-<button class="template" data-template="肩">🏋️<br>肩</button>
-<button class="template" data-template="手臂">💪<br>手臂</button>
-<button class="template" data-template="自訂">＋<br>自訂</button>
-
-</div>
-
-</div>
+<section
+  id="workout"
+  class="page active">
 
 
 <div class="card">
 
-<div class="cardTitle">訓練名稱</div>
+  <div class="cardTitle">
+    今天練什麼？
+  </div>
 
-<input id="sessionName" value="胸部訓練">
 
-<br><br>
+  <div class="templateGrid">
 
-<div class="grid2">
+    <button
+      class="template active"
+      data-template="胸">
+      💪<br>胸
+    </button>
 
-<div>
-<label>預設休息</label>
-<select id="restSelect">
-<option value="30">30 秒</option>
-<option value="60">60 秒</option>
-<option value="90" selected>90 秒</option>
-<option value="120">120 秒</option>
-<option value="180">180 秒</option>
-</select>
+    <button
+      class="template"
+      data-template="背">
+      🪽<br>背
+    </button>
+
+    <button
+      class="template"
+      data-template="腿">
+      🦵<br>腿
+    </button>
+
+    <button
+      class="template"
+      data-template="肩">
+      🏋️<br>肩
+    </button>
+
+    <button
+      class="template"
+      data-template="手臂">
+      💪<br>手臂
+    </button>
+
+    <button
+      class="template"
+      data-template="自訂">
+      ＋<br>自訂
+    </button>
+
+  </div>
+
 </div>
 
-<div>
-<label>目前總組數</label>
-<div style="padding:11px 0;font-weight:800" id="setCount">0 組</div>
-</div>
-
-</div>
-
-</div>
 
 
 <div class="card">
 
-<div class="row between">
+  <div class="cardTitle">
+    訓練名稱
+  </div>
 
-<div class="cardTitle" style="margin:0">訓練動作</div>
 
-<button class="primary" id="addExercise">
-＋ 動作
-</button>
+  <input
+    id="sessionName"
+    value="胸部訓練"
+  >
+
+
+  <br><br>
+
+
+  <div class="grid2">
+
+    <div>
+
+      <label>
+        預設休息
+      </label>
+
+      <select id="restSelect">
+
+        <option value="30">
+          30 秒
+        </option>
+
+        <option value="60">
+          60 秒
+        </option>
+
+        <option
+          value="90"
+          selected>
+          90 秒
+        </option>
+
+        <option value="120">
+          120 秒
+        </option>
+
+        <option value="180">
+          180 秒
+        </option>
+
+      </select>
+
+    </div>
+
+
+    <div>
+
+      <label>
+        目前總組數
+      </label>
+
+      <div
+        style="padding:11px 0;font-weight:800"
+        id="setCount">
+        0 組
+      </div>
+
+    </div>
+
+  </div>
 
 </div>
 
+
+
+<div class="card">
+
+  <div class="row between">
+
+    <div
+      class="cardTitle"
+      style="margin:0">
+      訓練動作
+    </div>
+
+    <button
+      class="primary"
+      id="addExercise">
+      ＋ 動作
+    </button>
+
+  </div>
+
 </div>
+
 
 <div id="exerciseList"></div>
 
 
+
 <!-- TIMER -->
+
 
 <div class="card timerCard">
 
-<div class="timerStatus" id="timerStatus">
-完成一組後開始休息
+  <div
+    class="timerStatus"
+    id="timerStatus">
+    完成一組後開始休息
+  </div>
+
+
+  <div
+    class="timer"
+    id="timer">
+    01:30
+  </div>
+
+
+  <div class="timerButtons">
+
+    <button id="minus30">
+      −30
+    </button>
+
+    <button
+      class="primary"
+      id="startTimer">
+      開始
+    </button>
+
+    <button id="plus30">
+      ＋30
+    </button>
+
+  </div>
+
+
+  <br>
+
+
+  <button
+    style="width:100%"
+    id="stopTimer">
+    結束計時
+  </button>
+
+
+
+  <!-- ================= FOCUS DETECTION ================= -->
+
+
+  <div
+    class="focusPanel"
+    id="focusPanel">
+
+
+    <div class="focusStatus">
+
+      <div
+        class="focusDot"
+        id="focusDot">
+      </div>
+
+      <span id="focusStatusText">
+        注視偵測待機中
+      </span>
+
+    </div>
+
+
+    <div
+      class="focusTime"
+      id="focusTime">
+      0 秒
+    </div>
+
+
+    <div
+      class="focusSub"
+      id="focusSub">
+      開始休息後會自動啟動前鏡頭
+    </div>
+
+
+    <div
+      class="cameraBox cameraHidden"
+      id="cameraBox">
+
+      <video
+        id="cameraVideo"
+        autoplay
+        muted
+        playsinline>
+      </video>
+
+
+      <div class="cameraOverlay">
+
+        <div
+          class="cameraMessage"
+          id="cameraMessage">
+          等待攝影機
+        </div>
+
+      </div>
+
+    </div>
+
+
+  </div>
+
+
+  <div
+    class="notice"
+    id="focusNotice">
+  </div>
+
 </div>
 
-<div class="timer" id="timer">
-01:30
-</div>
-
-<div class="timerButtons">
-
-<button id="minus30">−30</button>
-
-<button class="primary" id="startTimer">
-開始
-</button>
-
-<button id="plus30">＋30</button>
-
-</div>
-
-<br>
-
-<button style="width:100%" id="stopTimer">
-結束計時
-</button>
-
-<div class="notice" id="focusNotice"></div>
-
-</div>
 
 
 <div class="row">
 
-<button class="success" id="saveWorkout" style="flex:1">
-💾 儲存今天訓練
-</button>
+  <button
+    class="success"
+    id="saveWorkout"
+    style="flex:1">
+    💾 儲存今天訓練
+  </button>
 
-<button class="danger" id="clearWorkout">
-清除
-</button>
+  <button
+    class="danger"
+    id="clearWorkout">
+    清除
+  </button>
 
 </div>
 
+
 </section>
+
 
 
 <!-- ================= HISTORY ================= -->
 
-<section id="history" class="page">
+
+<section
+  id="history"
+  class="page">
+
 
 <div class="card">
 
-<div class="cardTitle">📅 訓練紀錄</div>
+  <div class="cardTitle">
+    📅 訓練紀錄
+  </div>
 
-<div id="historyList"></div>
+  <div id="historyList"></div>
 
 </div>
 
+
 </section>
+
 
 
 <!-- ================= STATS ================= -->
 
-<section id="stats" class="page">
 
-<div class="card">
-
-<div class="cardTitle">📊 我的訓練</div>
-
-<div class="stats">
-
-<div class="stat">
-<div class="statValue" id="statWorkouts">0</div>
-<div class="statLabel">訓練次數</div>
-</div>
-
-<div class="stat">
-<div class="statValue" id="statSets">0</div>
-<div class="statLabel">總組數</div>
-</div>
-
-<div class="stat">
-<div class="statValue" id="statVolume">0</div>
-<div class="statLabel">總訓練量 kg</div>
-</div>
-
-</div>
-
-</div>
+<section
+  id="stats"
+  class="page">
 
 
 <div class="card">
 
-<div class="cardTitle">🏆 個人 PR</div>
+  <div class="cardTitle">
+    📊 我的訓練
+  </div>
 
-<div id="prList"></div>
+
+  <div class="stats">
+
+
+    <div class="stat">
+
+      <div
+        class="statValue"
+        id="statWorkouts">
+        0
+      </div>
+
+      <div class="statLabel">
+        訓練次數
+      </div>
+
+    </div>
+
+
+    <div class="stat">
+
+      <div
+        class="statValue"
+        id="statSets">
+        0
+      </div>
+
+      <div class="statLabel">
+        總組數
+      </div>
+
+    </div>
+
+
+    <div class="stat">
+
+      <div
+        class="statValue"
+        id="statVolume">
+        0
+      </div>
+
+      <div class="statLabel">
+        總訓練量 kg
+      </div>
+
+    </div>
+
+
+  </div>
 
 </div>
+
+
+
+<div class="card">
+
+  <div class="cardTitle">
+    🏆 個人 PR
+  </div>
+
+  <div id="prList"></div>
+
+</div>
+
 
 </section>
+
 
 
 <!-- ================= SETTINGS ================= -->
 
-<section id="settings" class="page">
 
-<div class="card">
-
-<div class="cardTitle">
-📱 防滑手機提醒
-</div>
-
-<p style="color:var(--muted);font-size:13px;line-height:1.7">
-
-當你正在組間休息時，如果離開 Gym Focus 去滑手機，
-回到 App 後會判斷離開時間。
-
-</p>
-
-<label>
-離開 App 超過幾秒提醒？
-</label>
-
-<input
-id="focusLimit"
-type="number"
-min="10"
-max="600"
-value="45">
-
-<br><br>
-
-<button class="primary" id="notificationBtn">
-🔔 開啟通知
-</button>
-
-</div>
+<section
+  id="settings"
+  class="page">
 
 
 <div class="card">
 
-<div class="cardTitle">
-⚙️ 資料
+  <div class="cardTitle">
+    👁️ 螢幕注視偵測
+  </div>
+
+
+  <p
+    style="
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.7;
+    ">
+
+    組間休息時會啟動前鏡頭，
+    以臉部姿態估算你是否正在看手機。
+    如果持續注視超過設定時間，
+    Gym Focus 會提醒你準備下一組。
+
+    <br><br>
+
+    <b style="color:white">
+      注意：這是「臉部朝向螢幕」的估算，
+      不是醫療級或真正的眼球追蹤。
+    </b>
+
+  </p>
+
+
+  <label>
+    注視超過幾秒提醒？
+  </label>
+
+
+  <input
+    id="gazeLimit"
+    type="number"
+    min="5"
+    max="60"
+    value="10"
+  >
+
+
+  <br><br>
+
+
+  <button
+    class="primary"
+    id="cameraPermissionBtn"
+    style="width:100%">
+    📷 測試前鏡頭
+  </button>
+
+
+  <br><br>
+
+
+  <div
+    id="cameraPermissionStatus"
+    style="
+      color:var(--muted);
+      font-size:12px;
+      line-height:1.6;
+    ">
+
+    尚未啟用攝影機
+
+  </div>
+
+
 </div>
 
-<button class="danger" id="deleteData" style="width:100%">
-刪除全部訓練紀錄
-</button>
+
+
+<div class="card">
+
+  <div class="cardTitle">
+    📱 防滑手機提醒
+  </div>
+
+
+  <p
+    style="
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.7;
+    ">
+
+    當你正在組間休息時，
+    如果離開 Gym Focus 去滑手機，
+    回到 App 後會判斷離開時間。
+
+  </p>
+
+
+  <label>
+    離開 App 超過幾秒提醒？
+  </label>
+
+
+  <input
+    id="focusLimit"
+    type="number"
+    min="10"
+    max="600"
+    value="45"
+  >
+
+
+  <br><br>
+
+
+  <button
+    class="primary"
+    id="notificationBtn">
+
+    🔔 開啟通知
+
+  </button>
 
 </div>
+
+
+
+<div class="card">
+
+  <div class="cardTitle">
+    ⚙️ 資料
+  </div>
+
+
+  <button
+    class="danger"
+    id="deleteData"
+    style="width:100%">
+
+    刪除全部訓練紀錄
+
+  </button>
+
+</div>
+
 
 </section>
 
-</div>
-
-
-<!-- ADD EXERCISE MODAL -->
-
-<div class="modal" id="exerciseModal">
-
-<div class="modalBox">
-
-<div class="row between">
-
-<div class="cardTitle" style="margin:0">
-選擇動作
-</div>
-
-<button id="closeModal">關閉</button>
-
-</div>
-
-<div class="exerciseChoices" id="exerciseChoices"></div>
-
-</div>
 
 </div>
 
 
-<div class="toast" id="toast"></div>
+
+<!-- ================= ADD EXERCISE MODAL ================= -->
 
 
-<script>
+<div
+  class="modal"
+  id="exerciseModal">
 
-const STORAGE_KEY="gym_focus_v2";
+
+  <div class="modalBox">
+
+
+    <div class="row between">
+
+      <div
+        class="cardTitle"
+        style="margin:0">
+
+        選擇動作
+
+      </div>
+
+
+      <button id="closeModal">
+        關閉
+      </button>
+
+    </div>
+
+
+    <div
+      class="exerciseChoices"
+      id="exerciseChoices">
+    </div>
+
+
+  </div>
+
+</div>
+
+
+
+<div
+  class="toast"
+  id="toast">
+</div>
+
+
+
+<!-- ================= MEDIAPIPE ================= -->
+
+<script type="module">
+
+import {
+  FaceLandmarker,
+  FilesetResolver
+}
+from
+"https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.22-rc.20250304/vision_bundle.mjs";
+
+
+
+/* =========================================================
+   BASIC APP
+========================================================= */
+
+
+const STORAGE_KEY="gym_focus_v3";
+
 
 const EXERCISES={
 
@@ -748,22 +1286,38 @@ const EXERCISES={
 
 
 let data=
-JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");
+JSON.parse(
+localStorage.getItem(STORAGE_KEY)||"[]"
+);
 
 
 let session={
+
 name:"胸部訓練",
+
 template:"胸",
+
 exercises:[]
+
 };
 
 
 let timer=null;
+
 let remaining=90;
+
 let leftAt=null;
 
 
-const $=id=>document.getElementById(id);
+
+const $=
+id=>document.getElementById(id);
+
+
+
+/* =========================================================
+   UTIL
+========================================================= */
 
 
 function saveData(){
@@ -783,7 +1337,9 @@ $("toast").textContent=text;
 $("toast").classList.add("show");
 
 setTimeout(()=>{
+
 $("toast").classList.remove("show");
+
 },2200);
 
 }
@@ -791,13 +1347,20 @@ $("toast").classList.remove("show");
 
 function formatTime(sec){
 
-sec=Math.max(0,Math.round(sec));
+sec=Math.max(
+0,
+Math.round(sec)
+);
 
-return String(Math.floor(sec/60)).padStart(2,"0")
+return String(
+Math.floor(sec/60)
+).padStart(2,"0")
 +
 ":"
 +
-String(sec%60).padStart(2,"0");
+String(
+sec%60
+).padStart(2,"0");
 
 }
 
@@ -818,23 +1381,38 @@ weekday:"short"
 }
 
 
-$("today").textContent=todayText();
+$("today").textContent=
+todayText();
 
 
-/* ================= TEMPLATE ================= */
 
-document.querySelectorAll(".template").forEach(btn=>{
+/* =========================================================
+   TEMPLATE
+========================================================= */
+
+
+document
+.querySelectorAll(".template")
+.forEach(btn=>{
 
 btn.onclick=()=>{
 
-document.querySelectorAll(".template")
-.forEach(x=>x.classList.remove("active"));
+document
+.querySelectorAll(".template")
+.forEach(x=>
+x.classList.remove("active")
+);
 
 btn.classList.add("active");
 
-const type=btn.dataset.template;
 
-session.template=type;
+const type=
+btn.dataset.template;
+
+
+session.template=
+type;
+
 
 session.name=
 type==="胸"?"胸部訓練":
@@ -844,26 +1422,44 @@ type==="肩"?"肩部訓練":
 type==="手臂"?"手臂訓練":
 "自訂訓練";
 
-$("sessionName").value=session.name;
+
+$("sessionName").value=
+session.name;
 
 };
 
 });
 
 
-/* ================= LAST RECORD ================= */
+
+/* =========================================================
+   LAST RECORD
+========================================================= */
+
 
 function getLast(name){
 
-for(let i=data.length-1;i>=0;i--){
+for(
+let i=data.length-1;
+i>=0;
+i--
+){
 
 const workout=data[i];
 
-for(const ex of workout.exercises||[]){
+for(
+const ex of workout.exercises||[]
+){
 
-if(ex.name===name && ex.sets?.length){
+if(
+ex.name===name &&
+ex.sets?.length
+){
 
-const s=ex.sets[ex.sets.length-1];
+const s=
+ex.sets[
+ex.sets.length-1
+];
 
 return `${s.kg}kg × ${s.reps}`;
 
@@ -878,22 +1474,35 @@ return "尚無紀錄";
 }
 
 
-/* ================= ADD EXERCISE ================= */
+
+/* =========================================================
+   ADD EXERCISE
+========================================================= */
+
 
 function openExerciseModal(){
 
 const list=
-EXERCISES[session.template]||EXERCISES.自訂;
+EXERCISES[
+session.template
+]||
+EXERCISES.自訂;
 
-$("exerciseChoices").innerHTML="";
+
+$("exerciseChoices")
+.innerHTML="";
+
 
 list.forEach(name=>{
 
-const btn=document.createElement("button");
+const btn=
+document.createElement("button");
+
 
 btn.className="choice";
 
 btn.textContent=name;
+
 
 btn.onclick=()=>{
 
@@ -915,40 +1524,64 @@ done:false
 
 });
 
-$("exerciseModal").classList.remove("show");
+
+$("exerciseModal")
+.classList.remove("show");
+
 
 render();
 
 };
 
-$("exerciseChoices").appendChild(btn);
+
+$("exerciseChoices")
+.appendChild(btn);
 
 });
 
-$("exerciseModal").classList.add("show");
+
+$("exerciseModal")
+.classList.add("show");
 
 }
 
 
-$("addExercise").onclick=openExerciseModal;
+$("addExercise")
+.onclick=
+openExerciseModal;
 
-$("closeModal").onclick=()=>
-$("exerciseModal").classList.remove("show");
+
+$("closeModal")
+.onclick=()=>
+$("exerciseModal")
+.classList.remove("show");
 
 
-/* ================= RENDER ================= */
+
+/* =========================================================
+   RENDER
+========================================================= */
+
 
 function render(){
 
-$("exerciseList").innerHTML="";
+$("exerciseList")
+.innerHTML="";
+
 
 let totalSets=0;
 
-session.exercises.forEach((ex,ei)=>{
 
-const card=document.createElement("div");
+session.exercises
+.forEach((ex,ei)=>{
 
-card.className="card exercise";
+const card=
+document.createElement("div");
+
+
+card.className=
+"card exercise";
+
 
 card.innerHTML=`
 
@@ -982,26 +1615,39 @@ data-addset="${ei}">
 ＋ 增加一組
 </button>
 
-<div class="total" id="volume-${ei}">
+<div
+class="total"
+id="volume-${ei}">
 訓練量：0 kg
 </div>
 
 `;
 
-$("exerciseList").appendChild(card);
 
-const box=$(`sets-${ei}`);
+$("exerciseList")
+.appendChild(card);
 
-ex.sets.forEach((set,si)=>{
+
+const box=
+$(`sets-${ei}`);
+
+
+ex.sets.forEach(
+(set,si)=>{
 
 totalSets++;
 
-const row=document.createElement("div");
+
+const row=
+document.createElement("div");
+
 
 row.className="set";
 
+
 if(set.done)
 row.classList.add("done");
+
 
 row.innerHTML=`
 
@@ -1042,31 +1688,64 @@ ${set.done?"✓":"完成"}
 
 `;
 
+
 box.appendChild(row);
 
 });
 
+
+const volume=
+ex.sets.reduce(
+(sum,s)=>
+sum+
+Number(s.kg||0)*
+Number(s.reps||0),
+0
+);
+
+
+$(`volume-${ei}`)
+.textContent=
+`訓練量：${Math.round(volume)} kg`;
+
 });
 
-$("setCount").textContent=totalSets+" 組";
+
+$("setCount")
+.textContent=
+totalSets+" 組";
 
 }
 
 
-/* ================= EXERCISE EVENTS ================= */
 
-$("exerciseList").addEventListener("click",e=>{
+/* =========================================================
+   EXERCISE EVENTS
+========================================================= */
 
-const del=e.target.dataset.delete;
 
-const add=e.target.dataset.addset;
+$("exerciseList")
+.addEventListener(
+"click",
+e=>{
 
-const done=e.target.dataset.done;
+const del=
+e.target.dataset.delete;
+
+const add=
+e.target.dataset.addset;
+
+const done=
+e.target.dataset.done;
 
 
 if(del!==undefined){
 
-session.exercises.splice(Number(del),1);
+session.exercises
+.splice(
+Number(del),
+1
+);
 
 render();
 
@@ -1075,11 +1754,18 @@ render();
 
 if(add!==undefined){
 
-session.exercises[Number(add)]
+session
+.exercises[
+Number(add)
+]
 .sets.push({
+
 kg:0,
+
 reps:0,
+
 done:false
+
 });
 
 render();
@@ -1089,19 +1775,35 @@ render();
 
 if(done){
 
-const [ei,si]=done.split(",").map(Number);
+const [
+ei,
+si
+]=
+done
+.split(",")
+.map(Number);
 
-const set=session.exercises[ei].sets[si];
 
-set.done=!set.done;
+const set=
+session
+.exercises[ei]
+.sets[si];
+
+
+set.done=
+!set.done;
+
 
 if(set.done){
 
 startTimer();
 
-toast("完成一組！開始休息");
+toast(
+"完成一組！開始休息"
+);
 
 }
+
 
 render();
 
@@ -1110,39 +1812,73 @@ render();
 });
 
 
-$("exerciseList").addEventListener("input",e=>{
+$("exerciseList")
+.addEventListener(
+"input",
+e=>{
 
 if(e.target.dataset.kg){
 
-const [ei,si]=
-e.target.dataset.kg.split(",").map(Number);
+const [
+ei,
+si
+]=
+e.target
+.dataset
+.kg
+.split(",")
+.map(Number);
 
-session.exercises[ei]
+
+session
+.exercises[ei]
 .sets[si]
-.kg=Number(e.target.value);
+.kg=
+Number(
+e.target.value
+);
 
 }
 
+
 if(e.target.dataset.reps){
 
-const [ei,si]=
-e.target.dataset.reps.split(",").map(Number);
+const [
+ei,
+si
+]=
+e.target
+.dataset
+.reps
+.split(",")
+.map(Number);
 
-session.exercises[ei]
+
+session
+.exercises[ei]
 .sets[si]
-.reps=Number(e.target.value);
+.reps=
+Number(
+e.target.value
+);
 
 }
 
 });
 
 
-/* ================= TIMER ================= */
+
+/* =========================================================
+   TIMER
+========================================================= */
+
 
 function updateTimer(){
 
 $("timer").textContent=
-formatTime(remaining);
+formatTime(
+remaining
+);
 
 }
 
@@ -1152,19 +1888,34 @@ function startTimer(){
 if(timer)
 clearInterval(timer);
 
-remaining=
-Number($("restSelect").value)||90;
 
-$("timerStatus").textContent=
+remaining=
+Number(
+$("restSelect").value
+)||90;
+
+
+$("timerStatus")
+.textContent=
 "休息中，別滑太久 📱";
+
 
 updateTimer();
 
-timer=setInterval(()=>{
+
+/*
+  啟動臉部偵測
+*/
+startFocusDetection();
+
+
+timer=
+setInterval(()=>{
 
 remaining--;
 
 updateTimer();
+
 
 if(remaining<=0){
 
@@ -1172,16 +1923,26 @@ clearInterval(timer);
 
 timer=null;
 
-$("timerStatus").textContent=
+
+$("timerStatus")
+.textContent=
 "⏰ 休息結束！準備下一組";
+
 
 navigator.vibrate?.(
 [300,150,300]
 );
 
+
 notify(
 "休息結束，準備下一組！"
 );
+
+
+/*
+  停止攝影機
+*/
+stopFocusDetection();
 
 }
 
@@ -1200,20 +1961,32 @@ timer=null;
 
 }
 
-$("timerStatus").textContent=
+
+$("timerStatus")
+.textContent=
 "完成一組後開始休息";
+
+
+stopFocusDetection();
 
 }
 
 
-$("startTimer").onclick=startTimer;
+$("startTimer")
+.onclick=
+startTimer;
 
-$("stopTimer").onclick=stopTimer;
+
+$("stopTimer")
+.onclick=
+stopTimer;
 
 
-$("minus30").onclick=()=>{
+$("minus30")
+.onclick=()=>{
 
-remaining=Math.max(
+remaining=
+Math.max(
 0,
 remaining-30
 );
@@ -1223,7 +1996,8 @@ updateTimer();
 };
 
 
-$("plus30").onclick=()=>{
+$("plus30")
+.onclick=()=>{
 
 remaining+=30;
 
@@ -1232,25 +2006,35 @@ updateTimer();
 };
 
 
-/* ================= SAVE ================= */
 
-$("saveWorkout").onclick=()=>{
+/* =========================================================
+   SAVE
+========================================================= */
+
+
+$("saveWorkout")
+.onclick=()=>{
 
 session.name=
-$("sessionName").value.trim()
+$("sessionName")
+.value
+.trim()
 ||
 "今日訓練";
 
 
 const valid=
-session.exercises.filter(
+session.exercises
+.filter(
 e=>e.sets.length
 );
 
 
 if(!valid.length){
 
-toast("請先加入訓練動作");
+toast(
+"請先加入訓練動作"
+);
 
 return;
 
@@ -1261,13 +2045,15 @@ const workout={
 
 id:Date.now(),
 
-date:new Date().toISOString(),
+date:new Date()
+.toISOString(),
 
 name:session.name,
 
 template:session.template,
 
-exercises:JSON.parse(
+exercises:
+JSON.parse(
 JSON.stringify(valid)
 )
 
@@ -1278,7 +2064,11 @@ data.push(workout);
 
 saveData();
 
-toast("💾 今日訓練已儲存");
+
+toast(
+"💾 今日訓練已儲存"
+);
+
 
 renderHistory();
 
@@ -1287,47 +2077,79 @@ renderStats();
 };
 
 
-/* ================= CLEAR ================= */
 
-$("clearWorkout").onclick=()=>{
+/* =========================================================
+   CLEAR
+========================================================= */
+
+
+$("clearWorkout")
+.onclick=()=>{
 
 if(
-confirm("確定清除目前訓練嗎？")
+confirm(
+"確定清除目前訓練嗎？"
+)
 ){
 
+stopTimer();
+
+
 session={
+
 name:"胸部訓練",
+
 template:"胸",
+
 exercises:[]
+
 };
 
-$("sessionName").value=
+
+$("sessionName")
+.value=
 session.name;
+
 
 render();
 
-toast("已清除");
+
+toast(
+"已清除"
+);
 
 }
 
 };
 
 
-/* ================= HISTORY ================= */
+
+/* =========================================================
+   HISTORY
+========================================================= */
+
 
 function renderHistory(){
 
-const list=$("historyList");
+const list=
+$("historyList");
+
 
 list.innerHTML="";
+
 
 if(!data.length){
 
 list.innerHTML=
-`<div class="empty">
+`
+<div class="empty">
+
 還沒有訓練紀錄<br>
+
 開始你的第一場訓練吧！
-</div>`;
+
+</div>
+`;
 
 return;
 
@@ -1341,11 +2163,18 @@ return;
 const div=
 document.createElement("div");
 
-div.className="historyItem";
+
+div.className=
+"historyItem";
+
 
 const date=
-new Date(workout.date)
-.toLocaleString("zh-TW");
+new Date(
+workout.date
+)
+.toLocaleString(
+"zh-TW"
+);
 
 
 div.innerHTML=`
@@ -1365,7 +2194,8 @@ ${date}
 `;
 
 
-workout.exercises.forEach(ex=>{
+workout.exercises
+.forEach(ex=>{
 
 const sets=
 ex.sets
@@ -1401,7 +2231,11 @@ list.appendChild(div);
 }
 
 
-/* ================= STATS ================= */
+
+/* =========================================================
+   STATS
+========================================================= */
+
 
 function renderStats(){
 
@@ -1412,13 +2246,20 @@ let volume=0;
 let prs={};
 
 
-data.forEach(workout=>{
+data.forEach(
+workout=>{
 
-workout.exercises?.forEach(ex=>{
+workout
+.exercises
+?.forEach(
+ex=>{
 
-ex.sets?.forEach(s=>{
+ex.sets
+?.forEach(
+s=>{
 
 sets++;
+
 
 volume+=
 Number(s.kg||0)*
@@ -1427,7 +2268,8 @@ Number(s.reps||0);
 
 if(
 !prs[ex.name]||
-Number(s.kg)>prs[ex.name]
+Number(s.kg)>
+prs[ex.name]
 ){
 
 prs[ex.name]=
@@ -1443,16 +2285,22 @@ Number(s.kg||0);
 
 
 $("statWorkouts")
-.textContent=data.length;
+.textContent=
+data.length;
+
 
 $("statSets")
-.textContent=sets;
+.textContent=
+sets;
+
 
 $("statVolume")
-.textContent=Math.round(volume);
+.textContent=
+Math.round(volume);
 
 
-$("prList").innerHTML="";
+$("prList")
+.innerHTML="";
 
 
 const names=
@@ -1461,11 +2309,17 @@ Object.keys(prs);
 
 if(!names.length){
 
-$("prList").innerHTML=
-`<div class="empty">
+$("prList")
+.innerHTML=
+`
+<div class="empty">
+
 完成第一次訓練後<br>
+
 這裡會出現你的 PR
-</div>`;
+
+</div>
+`;
 
 return;
 
@@ -1473,19 +2327,28 @@ return;
 
 
 names
-.sort((a,b)=>prs[b]-prs[a])
-.forEach(name=>{
+.sort(
+(a,b)=>
+prs[b]-prs[a]
+)
+.forEach(
+name=>{
 
 const div=
 document.createElement("div");
 
-div.className="historyItem";
+
+div.className=
+"historyItem";
+
 
 div.innerHTML=`
 
 <div class="row between">
 
-<strong>${name}</strong>
+<strong>
+${name}
+</strong>
 
 <span class="pr">
 🏆 ${prs[name]} kg
@@ -1495,16 +2358,23 @@ div.innerHTML=`
 
 `;
 
-$("prList").appendChild(div);
+
+$("prList")
+.appendChild(div);
 
 });
 
 }
 
 
-/* ================= NAV ================= */
 
-document.querySelectorAll(".tab")
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+
+document
+.querySelectorAll(".tab")
 .forEach(tab=>{
 
 tab.onclick=()=>{
@@ -1512,26 +2382,39 @@ tab.onclick=()=>{
 document
 .querySelectorAll(".tab")
 .forEach(x=>
-x.classList.remove("active")
+x.classList
+.remove("active")
 );
 
-tab.classList.add("active");
+
+tab.classList
+.add("active");
 
 
 document
 .querySelectorAll(".page")
 .forEach(x=>
-x.classList.remove("active")
+x.classList
+.remove("active")
 );
 
-$(tab.dataset.page)
-.classList.add("active");
+
+$(
+tab.dataset.page
+)
+.classList
+.add("active");
 
 
-if(tab.dataset.page==="history")
+if(
+tab.dataset.page==="history"
+)
 renderHistory();
 
-if(tab.dataset.page==="stats")
+
+if(
+tab.dataset.page==="stats"
+)
 renderStats();
 
 };
@@ -1539,7 +2422,11 @@ renderStats();
 });
 
 
-/* ================= NOTIFICATION ================= */
+
+/* =========================================================
+   NOTIFICATION
+========================================================= */
+
 
 function notify(text){
 
@@ -1560,9 +2447,13 @@ body:text
 }
 
 
-$("notificationBtn").onclick=async()=>{
+$("notificationBtn")
+.onclick=
+async()=>{
 
-if(!("Notification"in window)){
+if(
+!("Notification"in window)
+){
 
 alert(
 "目前瀏覽器不支援通知"
@@ -1572,31 +2463,46 @@ return;
 
 }
 
+
 const result=
-await Notification.requestPermission();
+await Notification
+.requestPermission();
 
-if(result==="granted"){
 
-toast("🔔 通知已開啟");
+if(
+result==="granted"
+){
+
+toast(
+"🔔 通知已開啟"
+);
 
 }else{
 
-toast("通知沒有開啟");
+toast(
+"通知沒有開啟"
+);
 
 }
 
 };
 
 
-/* ================= PHONE DISTRACTION ================= */
 
-$("focusLimit").value=
+/* =========================================================
+   OLD PHONE DISTRACTION
+========================================================= */
+
+
+$("focusLimit")
+.value=
 localStorage.getItem(
 "gym_focus_limit"
 )||45;
 
 
-$("focusLimit").oninput=e=>{
+$("focusLimit")
+.oninput=e=>{
 
 localStorage.setItem(
 "gym_focus_limit",
@@ -1606,13 +2512,15 @@ e.target.value
 };
 
 
+
 document.addEventListener(
 "visibilitychange",
 ()=>{
 
 if(document.hidden){
 
-leftAt=Date.now();
+leftAt=
+Date.now();
 
 return;
 
@@ -1623,8 +2531,10 @@ if(leftAt){
 
 const seconds=
 Math.round(
-(Date.now()-leftAt)/1000
+(Date.now()-leftAt)/
+1000
 );
+
 
 leftAt=null;
 
@@ -1637,17 +2547,22 @@ localStorage.getItem(
 );
 
 
-if(seconds>=limit){
+if(
+seconds>=limit
+){
 
 const message=
 `📱 你離開 App ${seconds} 秒了，休息差不多了！`;
 
 
-$("focusNotice").textContent=
+$("focusNotice")
+.textContent=
 message;
 
+
 $("focusNotice")
-.classList.add("show");
+.classList
+.add("show");
 
 
 notify(
@@ -1658,7 +2573,8 @@ notify(
 setTimeout(()=>{
 
 $("focusNotice")
-.classList.remove("show");
+.classList
+.remove("show");
 
 },7000);
 
@@ -1669,9 +2585,14 @@ $("focusNotice")
 });
 
 
-/* ================= DELETE DATA ================= */
 
-$("deleteData").onclick=()=>{
+/* =========================================================
+   DELETE DATA
+========================================================= */
+
+
+$("deleteData")
+.onclick=()=>{
 
 if(
 confirm(
@@ -1687,14 +2608,1056 @@ renderHistory();
 
 renderStats();
 
-toast("已刪除全部資料");
+toast(
+"已刪除全部資料"
+);
 
 }
 
 };
 
 
-/* ================= INIT ================= */
+
+/* =========================================================
+   FACE LANDMARKER
+========================================================= */
+
+
+let faceLandmarker=null;
+
+let cameraStream=null;
+
+let detectionRunning=false;
+
+let animationFrame=null;
+
+let lastVideoTime=-1;
+
+let lookingStart=null;
+
+let gazeWarned=false;
+
+let lastDetectionTime=0;
+
+
+
+/*
+  Face Landmarker 模型
+*/
+
+async function loadFaceLandmarker(){
+
+if(faceLandmarker)
+return faceLandmarker;
+
+
+$("focusStatusText")
+.textContent=
+"正在載入 AI 臉部模型…";
+
+
+try{
+
+const vision=
+await FilesetResolver
+.forVisionTasks(
+"https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.22-rc.20250304/wasm"
+);
+
+
+faceLandmarker=
+await FaceLandmarker
+.createFromOptions(
+vision,
+{
+
+baseOptions:{
+
+modelAssetPath:
+"https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task",
+
+delegate:"GPU"
+
+},
+
+runningMode:"VIDEO",
+
+numFaces:1,
+
+minFaceDetectionConfidence:0.5,
+
+minFacePresenceConfidence:0.5,
+
+minTrackingConfidence:0.5,
+
+outputFaceBlendshapes:false,
+
+outputFacialTransformationMatrixes:false
+
+}
+);
+
+
+$("cameraPermissionStatus")
+.textContent=
+"✅ AI 臉部模型已準備完成";
+
+
+return faceLandmarker;
+
+
+}catch(error){
+
+console.error(
+"Face Landmarker error:",
+error
+);
+
+
+$("focusStatusText")
+.textContent=
+"AI 模型載入失敗";
+
+
+$("cameraPermissionStatus")
+.textContent=
+"❌ AI 模型載入失敗，請重新整理頁面";
+
+
+throw error;
+
+}
+
+}
+
+
+
+/* =========================================================
+   CAMERA
+========================================================= */
+
+
+async function startCamera(){
+
+if(cameraStream)
+return true;
+
+
+if(
+!("mediaDevices"in navigator)
+||
+!navigator.mediaDevices.getUserMedia
+){
+
+$("focusStatusText")
+.textContent=
+"此瀏覽器不支援攝影機";
+
+
+return false;
+
+}
+
+
+try{
+
+cameraStream=
+await navigator
+.mediaDevices
+.getUserMedia({
+
+video:{
+
+facingMode:"user",
+
+width:{
+ideal:640
+},
+
+height:{
+ideal:480
+}
+
+},
+
+audio:false
+
+});
+
+
+$("cameraVideo")
+.srcObject=
+cameraStream;
+
+
+await $("cameraVideo")
+.play();
+
+
+$("cameraBox")
+.classList
+.remove("cameraHidden");
+
+
+$("cameraPermissionStatus")
+.textContent=
+"✅ 前鏡頭已啟用";
+
+
+return true;
+
+
+}catch(error){
+
+console.error(
+"Camera error:",
+error
+);
+
+
+cameraStream=null;
+
+
+$("cameraPermissionStatus")
+.textContent=
+"❌ 無法使用前鏡頭：請確認瀏覽器攝影機權限";
+
+
+$("focusStatusText")
+.textContent=
+"攝影機權限未開啟";
+
+
+return false;
+
+}
+
+}
+
+
+
+function stopCamera(){
+
+if(
+cameraStream
+){
+
+cameraStream
+.getTracks()
+.forEach(
+track=>
+track.stop()
+);
+
+cameraStream=null;
+
+}
+
+
+$("cameraVideo")
+.srcObject=null;
+
+
+$("cameraBox")
+.classList
+.add("cameraHidden");
+
+}
+
+
+
+/* =========================================================
+   HEAD / FACE ANALYSIS
+========================================================= */
+
+
+/*
+  這裡不是醫療級眼球追蹤。
+
+  我們使用：
+  1. 臉部是否存在
+  2. 鼻子相對眼睛的位置
+  3. 臉部垂直位置
+
+  來估算臉是否朝向手機。
+
+  正面看手機：
+  yaw 約在中央
+  pitch 約在合理範圍
+*/
+
+
+function estimateLookingAtScreen(
+landmarks
+){
+
+if(
+!landmarks ||
+landmarks.length<264
+){
+
+return false;
+
+}
+
+
+/*
+  MediaPipe landmark：
+
+  1   = nose tip
+  33  = 左眼附近
+  263 = 右眼附近
+  10  = 額頭
+  152 = 下巴
+*/
+
+
+const nose=
+landmarks[1];
+
+const leftEye=
+landmarks[33];
+
+const rightEye=
+landmarks[263];
+
+const forehead=
+landmarks[10];
+
+const chin=
+landmarks[152];
+
+
+if(
+!nose ||
+!leftEye ||
+!rightEye ||
+!forehead ||
+!chin
+){
+
+return false;
+
+}
+
+
+const eyeCenterX=
+(
+leftEye.x+
+rightEye.x
+)/2;
+
+
+const eyeCenterY=
+(
+leftEye.y+
+rightEye.y
+)/2;
+
+
+const eyeDistance=
+Math.abs(
+rightEye.x-
+leftEye.x
+);
+
+
+if(
+eyeDistance<0.02
+){
+
+return false;
+
+}
+
+
+/*
+  YAW：
+
+  鼻子在雙眼中間越接近中央，
+  越可能正面朝向手機。
+*/
+
+
+const horizontalRatio=
+(
+nose.x-
+eyeCenterX
+)/
+eyeDistance;
+
+
+/*
+  PITCH：
+
+  使用鼻子相對臉部高度估算
+  是否低頭／抬頭過多。
+*/
+
+
+const faceHeight=
+Math.abs(
+chin.y-
+forehead.y
+);
+
+
+if(
+faceHeight<0.05
+){
+
+return false;
+
+}
+
+
+const verticalRatio=
+(
+nose.y-
+forehead.y
+)/
+faceHeight;
+
+
+/*
+  寬鬆判斷。
+
+  實際手機使用需要容許自然的小幅度轉頭。
+*/
+
+const yawOK=
+Math.abs(
+horizontalRatio
+)<0.42;
+
+
+const pitchOK=
+verticalRatio>0.18 &&
+verticalRatio<0.70;
+
+
+return yawOK && pitchOK;
+
+}
+
+
+
+/* =========================================================
+   FOCUS STATE
+========================================================= */
+
+
+function setFocusState(
+type,
+text,
+sub
+){
+
+const dot=
+$("focusDot");
+
+
+dot.className=
+"focusDot";
+
+
+if(type==="green")
+dot.classList.add("green");
+
+
+if(type==="yellow")
+dot.classList.add("yellow");
+
+
+if(type==="red")
+dot.classList.add("red");
+
+
+$("focusStatusText")
+.textContent=
+text;
+
+
+$("focusSub")
+.textContent=
+sub;
+
+}
+
+
+
+/* =========================================================
+   FACE DETECTION LOOP
+========================================================= */
+
+
+async function detectFace(){
+
+if(
+!detectionRunning ||
+!faceLandmarker ||
+!cameraStream
+){
+
+return;
+
+}
+
+
+const video=
+$("cameraVideo");
+
+
+if(
+video.readyState<
+2
+){
+
+animationFrame=
+requestAnimationFrame(
+detectFace
+);
+
+return;
+
+}
+
+
+/*
+  限制偵測頻率，
+  避免手機過熱與耗電。
+*/
+
+const now=
+performance.now();
+
+
+if(
+now-lastDetectionTime<
+120
+){
+
+animationFrame=
+requestAnimationFrame(
+detectFace
+);
+
+return;
+
+}
+
+
+lastDetectionTime=
+now;
+
+
+if(
+video.currentTime===
+lastVideoTime
+){
+
+animationFrame=
+requestAnimationFrame(
+detectFace
+);
+
+return;
+
+}
+
+
+lastVideoTime=
+video.currentTime;
+
+
+try{
+
+const result=
+faceLandmarker.detectForVideo(
+video,
+now
+);
+
+
+if(
+!result.faceLandmarks ||
+!result.faceLandmarks.length
+){
+
+lookingStart=null;
+
+$("focusTime")
+.textContent=
+"0 秒";
+
+
+$("cameraMessage")
+.textContent=
+"沒有偵測到臉";
+
+
+setFocusState(
+"yellow",
+"👤 沒有偵測到臉",
+"請把手機放在你面前"
+);
+
+
+animationFrame=
+requestAnimationFrame(
+detectFace
+);
+
+return;
+
+}
+
+
+const landmarks=
+result.faceLandmarks[0];
+
+
+const looking=
+estimateLookingAtScreen(
+landmarks
+);
+
+
+if(!looking){
+
+lookingStart=null;
+
+gazeWarned=false;
+
+$("focusTime")
+.textContent=
+"0 秒";
+
+
+$("cameraMessage")
+.textContent=
+"目前沒有看螢幕";
+
+
+setFocusState(
+"green",
+"🟢 很好，沒有持續滑手機",
+"可以專心休息或準備下一組"
+);
+
+
+animationFrame=
+requestAnimationFrame(
+detectFace
+);
+
+return;
+
+}
+
+
+/*
+  偵測到臉正在朝向螢幕
+*/
+
+
+if(!lookingStart){
+
+lookingStart=
+Date.now();
+
+gazeWarned=false;
+
+}
+
+
+const lookingSeconds=
+Math.floor(
+(
+Date.now()-
+lookingStart
+)/
+1000
+);
+
+
+$("focusTime")
+.textContent=
+lookingSeconds+
+" 秒";
+
+
+$("cameraMessage")
+.textContent=
+`正在看手機 ${lookingSeconds} 秒`;
+
+
+const limit=
+Math.max(
+5,
+Math.min(
+60,
+Number(
+localStorage.getItem(
+"gym_focus_gaze_limit"
+)||10
+)
+)
+);
+
+
+if(
+lookingSeconds>=limit
+){
+
+setFocusState(
+"red",
+"🔴 不要一直滑手機！",
+`已連續注視 ${lookingSeconds} 秒`
+);
+
+
+if(!gazeWarned){
+
+gazeWarned=true;
+
+
+const message=
+"📱 別滑手機了，準備下一組！";
+
+
+$("focusNotice")
+.textContent=
+message;
+
+
+$("focusNotice")
+.classList
+.add("show");
+
+
+navigator.vibrate?.(
+[
+200,
+100,
+200,
+100,
+400
+]
+);
+
+
+notify(
+"別滑手機了，準備下一組！"
+);
+
+
+setTimeout(()=>{
+
+$("focusNotice")
+.classList
+.remove("show");
+
+},5000);
+
+}
+
+}else{
+
+setFocusState(
+"yellow",
+"👁️ 正在看螢幕",
+`連續注視 ${lookingSeconds} 秒`
+);
+
+}
+
+}catch(error){
+
+console.warn(
+"Face detection error:",
+error
+);
+
+}
+
+
+animationFrame=
+requestAnimationFrame(
+detectFace
+);
+
+}
+
+
+
+/* =========================================================
+   START FOCUS DETECTION
+========================================================= */
+
+
+async function startFocusDetection(){
+
+if(detectionRunning)
+return;
+
+
+detectionRunning=true;
+
+lookingStart=null;
+
+gazeWarned=false;
+
+lastVideoTime=-1;
+
+
+setFocusState(
+"yellow",
+"📷 啟動注視偵測…",
+"正在啟動前鏡頭"
+);
+
+
+try{
+
+await loadFaceLandmarker();
+
+
+const cameraOK=
+await startCamera();
+
+
+if(!cameraOK){
+
+detectionRunning=false;
+
+return;
+
+}
+
+
+$("focusTime")
+.textContent=
+"0 秒";
+
+
+$("cameraMessage")
+.textContent=
+"等待臉部偵測";
+
+
+setFocusState(
+"green",
+"🟢 注視偵測中",
+"AI 正在分析你是否看著手機"
+);
+
+
+animationFrame=
+requestAnimationFrame(
+detectFace
+);
+
+
+}catch(error){
+
+console.error(error);
+
+
+detectionRunning=false;
+
+
+setFocusState(
+"red",
+"❌ 注視偵測啟動失敗",
+"請檢查攝影機權限"
+);
+
+}
+
+}
+
+
+
+/* =========================================================
+   STOP FOCUS DETECTION
+========================================================= */
+
+
+function stopFocusDetection(){
+
+detectionRunning=false;
+
+
+if(animationFrame){
+
+cancelAnimationFrame(
+animationFrame
+);
+
+animationFrame=null;
+
+}
+
+
+lookingStart=null;
+
+gazeWarned=false;
+
+lastVideoTime=-1;
+
+
+stopCamera();
+
+
+$("focusTime")
+.textContent=
+"0 秒";
+
+
+$("cameraMessage")
+.textContent=
+"等待攝影機";
+
+
+setFocusState(
+"",
+"注視偵測待機中",
+"開始休息後會自動啟動前鏡頭"
+);
+
+}
+
+
+
+/* =========================================================
+   CAMERA PERMISSION TEST
+========================================================= */
+
+
+$("cameraPermissionBtn")
+.onclick=
+async()=>{
+
+const btn=
+$("cameraPermissionBtn");
+
+
+btn.disabled=true;
+
+btn.textContent=
+"📷 啟動攝影機…";
+
+
+try{
+
+await loadFaceLandmarker();
+
+const ok=
+await startCamera();
+
+
+if(ok){
+
+$("cameraPermissionStatus")
+.textContent=
+"✅ 前鏡頭測試成功";
+
+
+$("focusStatusText")
+.textContent=
+"🟢 前鏡頭正常";
+
+
+toast(
+"📷 前鏡頭已正常啟用"
+);
+
+
+/*
+  測試模式只開啟 8 秒。
+*/
+
+setTimeout(()=>{
+
+if(
+!detectionRunning
+){
+
+stopCamera();
+
+$("cameraPermissionStatus")
+.textContent=
+"前鏡頭測試完成";
+
+}
+
+},8000);
+
+}
+
+}catch(error){
+
+console.error(error);
+
+}
+
+
+btn.disabled=false;
+
+btn.textContent=
+"📷 測試前鏡頭";
+
+};
+
+
+
+/* =========================================================
+   GAZE SETTINGS
+========================================================= */
+
+
+$("gazeLimit")
+.value=
+localStorage.getItem(
+"gym_focus_gaze_limit"
+)||10;
+
+
+$("gazeLimit")
+.oninput=e=>{
+
+let value=
+Number(e.target.value);
+
+
+if(
+!value ||
+value<5
+)
+value=5;
+
+
+if(value>60)
+value=60;
+
+
+e.target.value=value;
+
+
+localStorage.setItem(
+"gym_focus_gaze_limit",
+value
+);
+
+};
+
+
+
+/* =========================================================
+   INIT
+========================================================= */
+
 
 render();
 
@@ -1702,10 +3665,25 @@ renderHistory();
 
 renderStats();
 
+
 remaining=
-Number($("restSelect").value);
+Number(
+$("restSelect").value
+);
+
 
 updateTimer();
+
+
+/*
+  不要在載入頁面時自動開攝影機。
+  只有開始組間休息或使用者測試時才開啟。
+*/
+
+
+console.log(
+"Gym Focus V3 initialized"
+);
 
 </script>
 
